@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Creator {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  smtpEmail    String?
+  smtpPass     String?
+  contests     Contest[]
+  createdAt    DateTime  @default(now())
+}
+
+model Contest {
+  id           String   @id @default(uuid())
+  name         String
+  durationMs   Int                    // Total contest time in milliseconds
+  groupBonusMs Int      @default(0)   // Extra time added for ALL teams
+  creatorId    String
+  creator      Creator  @relation(fields: [creatorId], references: [id])
+  teams        Team[]
+  createdAt    DateTime @default(now())
+}
+
+model Team {
+  id            String   @id @default(uuid())
+  name          String
+  email         String
+  joinToken     String   @unique @default(uuid())
+  contestId     String
+  contest       Contest  @relation(fields: [contestId], references: [id])
+
+  // Timer state machine: IDLE | ENABLED | RUNNING | PAUSED | STOPPED
+  timerState    String   @default("IDLE")
+  accumulatedMs Int      @default(0)
+  lastStartedAt BigInt?
+  bonusMs       Int      @default(0)   // Individual extra time for this team
+
+  createdAt     DateTime @default(now())
+}
