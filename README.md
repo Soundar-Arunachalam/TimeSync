@@ -32,9 +32,6 @@ TimeSync lets a **Creator** host a timed contest and manage countdown timers for
 - **Invite via Email** — Send invite emails from the Creator's own Gmail (App Password)
 - **Duplicate Prevention** — Same email can't be invited twice to the same contest
 
-## 📸 Screenshots
-
-<!-- Add screenshots here after deployment -->
 
 ## 🚀 Quick Start
 
@@ -129,9 +126,9 @@ TimeSync/
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `DATABASE_URL` | `file:./dev.db` | Database connection string |
-| `JWT_SECRET` | — | Secret for signing JWTs (change in production!) |
+| `JWT_SECRET` | — | Secret for signing JWTs |
 | `PORT` | `3000` | Backend server port |
-| `CLIENT_URL` | `http://localhost:5173` | Frontend URL (for invite links) |
+| `CLIENT_URL` | `http://localhost:5173` | Frontend URL |
 
 > SMTP credentials are entered by the Creator in the UI, not in `.env`.
 
